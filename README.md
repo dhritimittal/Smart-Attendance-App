@@ -78,19 +78,13 @@ SmartAttendanceManagement/
 ### Compile
 ```bash
 # Windows
-javac -cp "lib/sqlite-jdbc-3.45.3.0.jar" -d out -sourcepath src src/main/java/com/attendance/Main.java
-
-# Linux / macOS
-javac -cp "lib/sqlite-jdbc-3.45.3.0.jar:." -d out -sourcepath src src/main/java/com/attendance/Main.java
+javac -cp "lib/sqlite-jdbc-3.45.3.0.jar" -d out -sourcepath src/main/java src/main/java/com/attendance/Main.java
 ```
 
 ### Run
 ```bash
 # Windows
 java -cp "out;lib/sqlite-jdbc-3.45.3.0.jar" com.attendance.Main
-
-# Linux / macOS
-java -cp "out:lib/sqlite-jdbc-3.45.3.0.jar" com.attendance.Main
 ```
 
 ---
@@ -121,9 +115,11 @@ java -cp "out:lib/sqlite-jdbc-3.45.3.0.jar" com.attendance.Main
 
 ## 📸 Application Screens
 
-1. **Students Tab** — Full CRUD form with a sortable student table.
-2. **Attendance Tab** — Course + date picker loads all students; dropdown to mark status; color-coded rows (green = Present, red = Absent, yellow = Late).
-3. **Reports Tab** — Per-student percentage table with configurable threshold and one-click CSV export.
+1. **Dashboard** — Central hub for the application, providing real-time oversight of the institutional data.
+2. **Students Tab** — Full CRUD form with a sortable student table.
+3. **Attendance Tab** — Course + date picker loads all students; dropdown to mark status; color-coded rows (green = Present, red = Absent, yellow = Late).
+4. **Reports Tab** — Per-student percentage table with configurable threshold and one-click CSV export.
+5. **Courses Tab** — Structured management of the curriculum.
 
 ---
 
