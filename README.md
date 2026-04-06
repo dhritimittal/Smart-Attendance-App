@@ -1,31 +1,144 @@
 # Smart Attendance Management System
 
-## Project Overview
-The Smart Attendance Management System is a desktop-based application built to automate and streamline the attendance tracking process for educational institutions. It replaces manual roll-calling with a digitized, database-backed workflow, allowing for efficient record-keeping, real-time statistics, and comprehensive reporting.
+> A desktop application built with **Advanced Java** to manage student attendance, generate reports, and export data to CSV.
 
-## Advanced Java Features Implemented
-This application demonstrates a strong understanding of Advanced Java Programming concepts, including:
-* **MVC & DAO Architecture:** Clean separation of concerns using Data Access Objects (with Java Generics) to isolate SQL logic from the UI.
-* **JDBC & SQLite Integration:** Persistent data storage using raw JDBC, leveraging `PreparedStatement` to prevent SQL injection and transaction management (`setAutoCommit(false)`) for batch processing.
-* **Java Swing & Concurrency:** A robust graphical interface utilizing `JTabbedPane`, `JTable` with custom renderers, and `SwingWorker` to perform heavy database operations on background threads without freezing the Event Dispatch Thread (EDT).
-* **Modern Java API (Java 8+):** Extensive use of the Stream API and Lambda expressions for data filtering and aggregation, alongside the `java.time.LocalDate` API for accurate temporal data handling.
-* **File I/O (NIO):** Automated generation and export of attendance reports to CSV format using `BufferedWriter` and modern `java.nio.file.Paths`.
-* **Custom Exception Handling:** Centralized error management using a custom `AttendanceException` class.
+---
 
-## Application Modules
-1. **Authentication:** Secure login system differentiating between `ADMIN` and `TEACHER` roles, restricting sensitive operations.
-2. **Dashboard:** A quick-glance UI providing live statistics on students, courses, and today's attendance records.
-3. **Student & Course Management:** Full CRUD (Create, Read, Update, Delete) capabilities for managing the institution's roster and curriculum.
-4. **Attendance Tracking:** A bulk-entry table interface to mark an entire class's presence or absence efficiently.
-5. **Reporting:** Dynamic generation of attendance percentages and the ability to export raw data to `.csv` files for administrative use.
+## 📌 Project Details
 
-## Prerequisites
-* Java Development Kit (JDK) 11 or higher
-* Apache Maven
+| Field           | Info                                      |
+|-----------------|-------------------------------------------|
+| **Project Title** | Smart Attendance Management System      |
+| **Course**        | Advanced Java Programming               |
+| **Deadline**      | April 6, 2026                           |
+| **Language**      | Java 17+                                |
+| **GUI**           | Java Swing                              |
+| **Database**      | SQLite via JDBC                         |
 
-## Setup & Execution
-1. Clone this repository.
-2. Navigate to the project root directory.
-3. Compile the project and download dependencies using Maven:
-   ```bash
-   mvn clean compile
+---
+
+## 🚀 Features
+
+- **Student Management** — Add, update, delete, and search students with full CRUD operations.
+- **Daily Attendance Marking** — Select a course and date, then mark each student as Present / Absent / Late with a dropdown editor.
+- **Batch Save** — All attendance records for a session are saved in a single JDBC transaction with automatic rollback on failure.
+- **Attendance Reports** — View per-student attendance percentage against a configurable threshold (default 75 %).
+- **Low Attendance Alerts** — Students below the threshold are visually flagged in the report view.
+- **CSV Export** — One-click export of daily sheets or course summaries to a CSV file using Java NIO.
+- **Persistent Storage** — All data persists in a local SQLite database (`attendance.db`).
+
+---
+
+## 🏗️ Project Structure
+
+```
+SmartAttendanceManagement/
+├── src/
+│   └── main/java/com/attendance/
+│       ├── Main.java                     ← Entry point
+│       ├── model/
+│       │   ├── Student.java
+│       │   ├── Course.java
+|       |   |── User.java
+│       │   └── AttendanceRecord.java
+│       ├── dao/
+│       │   ├── GenericDAO.java           ← Generic DAO interface
+│       │   ├── DatabaseConnection.java   ← Singleton JDBC connection
+│       │   ├── StudentDAO.java
+│       │   ├── CourseDAO.java
+|       |   |── UserDAO.java
+│       │   └── AttendanceDAO.java
+│       ├── service/
+│       │   └── AttendanceService.java    ← Stream API + business logic
+│       ├── ui/
+│       │   ├── MainFrame.java            ← Root Swing window
+|       |   |── LoginFrame.java
+│       │   ├── StudentPanel.java
+│       │   ├── AttendancePanel.java
+|       |   |── DashboardPanel.java
+|       |   |── CoursePanel.java
+│       │   └── ReportPanel.java
+│       ├── util/
+│       │   └── CSVExporter.java          ← Java NIO file export
+│       └── exception/
+│           └── AttendanceException.java
+└── README.md
+```
+
+---
+
+## ⚙️ Setup & Run
+
+### Prerequisites
+- Java 17 or higher
+- Download [sqlite-jdbc JAR](https://github.com/xerial/sqlite-jdbc/releases) and place it in `/lib/`
+
+### Compile
+```bash
+# Windows
+javac -cp "lib/sqlite-jdbc-3.45.3.0.jar" -d out -sourcepath src src/com/attendance/Main.java
+
+# Linux / macOS
+javac -cp "lib/sqlite-jdbc-3.45.3.0.jar:." -d out -sourcepath src src/com/attendance/Main.java
+```
+
+### Run
+```bash
+# Windows
+java -cp "out;lib/sqlite-jdbc-3.45.3.0.jar" com.attendance.Main
+
+# Linux / macOS
+java -cp "out:lib/sqlite-jdbc-3.45.3.0.jar" com.attendance.Main
+```
+
+---
+
+## 🔑 Advanced Java Concepts Used
+
+| Concept | Where Applied |
+|---|---|
+| **JDBC** | `DatabaseConnection`, `StudentDAO`, `AttendanceDAO`, `CourseDAO` |
+| **Singleton Pattern** | `DatabaseConnection.getInstance()` |
+| **DAO Pattern** | `GenericDAO<T,ID>` interface + all DAO classes |
+| **Generics** | `GenericDAO<T, ID>`, `Optional<T>`, typed collections |
+| **Java Swing** | All `ui/` classes — `JTable`, `JTabbedPane`, `JComboBox`, etc. |
+| **Event Handling** | `ActionListener`, `ListSelectionListener`, `WindowAdapter` |
+| **Stream API** | `AttendanceService` — `filter`, `map`, `collect`, `groupingBy` |
+| **Lambda Expressions** | Event listeners, stream operations throughout |
+| **JDBC Transactions** | `AttendanceDAO.insertBatch()` — commit/rollback |
+| **SwingWorker** | Background data loading in all three panels |
+| **Java NIO** | `CSVExporter` — `Files.newBufferedWriter`, `Paths.get` |
+| **Custom Exceptions** | `AttendanceException` hierarchy |
+| **Enum** | `AttendanceRecord.Status` (PRESENT, ABSENT, LATE) |
+| **Serializable** | Model classes implement `Serializable` |
+| **Optional** | Null-safe DAO return values |
+| **Inner Classes** | `StatusColorRenderer` inside `AttendancePanel` |
+| **Comparable** | `Student` and `AttendanceRecord` for natural ordering |
+
+---
+
+## 📸 Application Screens
+
+1. **Students Tab** — Full CRUD form with a sortable student table.
+2. **Attendance Tab** — Course + date picker loads all students; dropdown to mark status; color-coded rows (green = Present, red = Absent, yellow = Late).
+3. **Reports Tab** — Per-student percentage table with configurable threshold and one-click CSV export.
+
+---
+
+## 👥 Team Information
+
+*(Fill in Team No, Slot, and Class Number as per your submission sheet)*
+
+| # | Name | Roll Number | Responsibility |
+|---|------|-------------|----------------|
+| 1 | | | Architecture, Database Design & GitHub Setup |
+| 2 | | | Student & Course Management (DAO + Swing UI) |
+| 3 | | | Attendance Recording (DAO + Transactions + UI) |
+| 4 | | | Reports, Analytics (Stream API) & CSV Export |
+| 5 | | | Integration, Testing, Exception Handling & Docs |
+
+---
+
+## 📄 License
+
+This project is submitted as an academic assignment for the Advanced Java Programming course.
