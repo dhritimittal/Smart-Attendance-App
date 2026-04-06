@@ -78,10 +78,10 @@ SmartAttendanceManagement/
 ### Compile
 ```bash
 # Windows
-javac -cp "lib/sqlite-jdbc-3.45.3.0.jar" -d out -sourcepath src src/com/attendance/Main.java
+javac -cp "lib/sqlite-jdbc-3.45.3.0.jar" -d out -sourcepath src src/main/java/com/attendance/Main.java
 
 # Linux / macOS
-javac -cp "lib/sqlite-jdbc-3.45.3.0.jar:." -d out -sourcepath src src/com/attendance/Main.java
+javac -cp "lib/sqlite-jdbc-3.45.3.0.jar:." -d out -sourcepath src src/main/java/com/attendance/Main.java
 ```
 
 ### Run
@@ -129,15 +129,13 @@ java -cp "out:lib/sqlite-jdbc-3.45.3.0.jar" com.attendance.Main
 
 ## 👥 Team Information
 
-*(Fill in Team No, Slot, and Class Number as per your submission sheet)*
-
-| # | Name | Roll Number | Responsibility |
+| # | Name | Reg. No. | Responsibility |
 |---|------|-------------|----------------|
-| 1 | | | Architecture, Database Design & GitHub Setup |
-| 2 | | | Student & Course Management (DAO + Swing UI) |
-| 3 | | | Attendance Recording (DAO + Transactions + UI) |
-| 4 | | | Reports, Analytics (Stream API) & CSV Export |
-| 5 | | | Integration, Testing, Exception Handling & Docs |
+| 1 | Dhriti Mittal | 23BCE10704 | Architecture, Database Design & GitHub Setup |
+| 2 | Devashish Aswal | 23BCE10273 | Student & Course Management (DAO + Swing UI) |
+| 3 | Ayan Tiwari | 23BCE11580 | Attendance Recording (DAO + Transactions + UI) |
+| 4 | Nikhil Ranjan Tripathi | 23BCE10262 | Reports, Analytics (Stream API) & CSV Export |
+| 5 | Vanshika Dhaka | 23BCE11463 | Integration, Testing, Exception Handling & Docs |
 
 ---
 
