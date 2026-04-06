@@ -62,6 +62,8 @@ SmartAttendanceManagement/
 │       │   └── CSVExporter.java          ← Java NIO file export
 │       └── exception/
 │           └── AttendanceException.java
+├── lib/
+│   └── sqlite-jdbc-3.45.3.0.jar
 └── README.md
 ```
 
